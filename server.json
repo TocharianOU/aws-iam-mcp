@@ -1,0 +1,85 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TocharianOU/aws-iam-mcp",
+  "description": "AWS IAM MCP Server for user/role inspection, policy analysis, access key audit, and privilege simulation",
+  "title": "AWS IAM",
+  "websiteUrl": "https://github.com/TocharianOU/aws-iam-mcp",
+  "repository": {
+    "url": "https://github.com/TocharianOU/aws-iam-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@tocharianou/aws-iam-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "description": "AWS Access Key ID. Required for IAM API access.",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "description": "AWS Secret Access Key.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AWS_DEFAULT_REGION",
+          "description": "AWS region for endpoint routing (IAM is global; us-east-1 is the canonical default).",
+          "isRequired": true,
+          "format": "string",
+          "default": "us-east-1"
+        },
+        {
+          "name": "AWS_SESSION_TOKEN",
+          "description": "AWS Session Token for temporary credentials (AssumeRole / AWS SSO). Optional.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AWS_TIMEOUT",
+          "description": "Request timeout in milliseconds (default: 30000).",
+          "isRequired": false,
+          "format": "number"
+        },
+        {
+          "name": "MAX_TOKEN_CALL",
+          "description": "Maximum tokens per tool call result (default: 20000).",
+          "isRequired": false,
+          "format": "number"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "manual",
+      "version": "1.0.1",
+      "features": {
+        "transport_modes": ["stdio", "http"],
+        "analysis_types": [
+          "get_user",
+          "list_users",
+          "list_access_keys",
+          "get_user_inline_policy",
+          "list_attached_policies",
+          "get_policy_document",
+          "simulate_policy",
+          "get_role",
+          "list_roles"
+        ]
+      }
+    }
+  }
+}
